@@ -620,8 +620,8 @@ if (!(lMis.getMisCautContinuativa()!=null && lMis.getMisCautContinuativa().equal
 				//DFtemp = (String)vectorPeriodi.get(jMin+1);
 				Date DItemp; 
 				Date DFtemp;
-				DItemp = (Date)vectorPeriodi.get(jMin);
-				DFtemp = (Date)vectorPeriodi.get(jMin+1);
+				DItemp = (Date) vectorPeriodi.get(jMin);
+				DFtemp = (Date) vectorPeriodi.get(jMin+1);
 				// Ticket#202609150114 - FINE
 				vectorPeriodi.set(jMin, vectorPeriodi.get(i));
 				vectorPeriodi.set(jMin+1,vectorPeriodi.get(i+1));
