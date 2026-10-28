@@ -2,6 +2,6 @@ BRANCH MASTER di siesWeb
 
 Allineato al:
 
-Branch siesWeb Versione release_12.10.1.0
+Branch siesWeb Versione release_12.10.2.0
 
-Questa release è stata rilasciata il 28/08/2026
+Questa release è stata rilasciata il 25/09/2026
