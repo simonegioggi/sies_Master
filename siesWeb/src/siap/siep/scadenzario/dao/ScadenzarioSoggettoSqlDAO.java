@@ -79,7 +79,7 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 			} else { // Vecchia Ricerca su SCADENZARIO_SIEP
 				// Vecchia Ricerca su SCADENZARIO_SIEP
 				lSql = getSqlQueryFinePena();
-				// MEV-2026_1
+			// MEV-2026_1
 			}
 		} else {
 			lSql = getSqlQueryOLD();
@@ -201,7 +201,7 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 	 * tabella SCADENZARIO_SIEP n.b. come alias delle colonne si usano gli stessi
 	 * nomi del metodo che legge da SCADENZARIO_SIEP per non dover modificare il
 	 * getModel
-	 *
+	 * 
 	 * @return
 	 */
 	protected String getSqlQueryFinePenaSuPenaResidua() {
@@ -611,7 +611,7 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 			} else {
 				lCondizioni += " AND SCA.DATA_FINE_SCADENZA BETWEEN TO_DATE('" + ldata1
 						+ "','DD/MM/YYYY') AND TO_DATE('" + ldata2 + "','DD/MM/YYYY')";
-			}
+		}
 		}
 
 		// MEV_39: il controllo ora va fatto sul campo DATA_FINE della tabella
@@ -623,7 +623,7 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 				lCondizioni += " AND PR.DATA_FINE < TO_DATE('" + ldata1 + "','DD/MM/YYYY')";
 			} else {
 				lCondizioni += " AND SCA.DATA_FINE_SCADENZA < TO_DATE('" + ldata1 + "','DD/MM/YYYY')";
-			}
+		}
 		}
 
 		// MEV_39: il controllo ora va fatto sul campo DATA_FINE della tabella
@@ -635,7 +635,7 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 				lCondizioni += " AND PR.DATA_FINE = TO_DATE('" + ldata2 + "','DD/MM/YYYY')";
 			} else {
 				lCondizioni += " AND SCA.DATA_FINE_SCADENZA = TO_DATE('" + ldata2 + "','DD/MM/YYYY')";
-			}
+		}
 		}
 
 		// PER UFFICIO
@@ -1102,7 +1102,7 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 	/**
 	 * MEV_2026-1 - Metodo che effettua la count sulla tabella PENA_RESIDUA invece
 	 * di SCADENZARIO_SIEP
-	 * 
+	 *
 	 * @param aModel
 	 * @throws DAOException
 	 */
@@ -1252,5 +1252,4 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 		}
 		return true;
 	}
-
 }

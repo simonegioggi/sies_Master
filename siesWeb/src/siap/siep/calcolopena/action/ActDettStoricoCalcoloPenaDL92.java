@@ -18,25 +18,24 @@ public class ActDettStoricoCalcoloPenaDL92 extends ActionSiap implements ICostan
 	// private static Logger siesLogger = Logger.getLogger(LogF3B.SIES_LOG);
 
 	@Override
-	public String processRequest() throws Exception {
+    public String processRequest() throws Exception {
+        
+        BigDecimal idCalcolo = null;
+        
+        idCalcolo = getRequestBigDecimalParameter(CAMPO_ID_CALCOLO_PENA_DL92);
+        
+        ICalcoloPenaDL92 lCalcDL92Ctrl = SIEPLookupRemote.getCalcoloPenaDL92();
+        
+        CalcoloPenaDL92ModelDB lCalcoloModel = lCalcDL92Ctrl.GetDettaglioStoricoById(idCalcolo);
 
-		BigDecimal idCalcolo = null;
-
-		idCalcolo = getRequestBigDecimalParameter(CAMPO_ID_CALCOLO_PENA_DL92);
-
-		ICalcoloPenaDL92 lCalcDL92Ctrl = SIEPLookupRemote.getCalcoloPenaDL92();
-
-		CalcoloPenaDL92ModelDB lCalcoloModel = lCalcDL92Ctrl.GetDettaglioStoricoById(idCalcolo);
-
-		UfficioModel lUfficioCalcolo = getUfficioByCodUfficio(lCalcoloModel.getCodUfficioInserimento());
-		setRequestAttribute("EsitoCalcolo", lCalcoloModel);
-		setRequestAttribute("UfficioCalcolo", lUfficioCalcolo);
-
+        UfficioModel lUfficioCalcolo = getUfficioByCodUfficio(lCalcoloModel.getCodUfficioInserimento());
+        setRequestAttribute("EsitoCalcolo", lCalcoloModel);
+        setRequestAttribute("UfficioCalcolo", lUfficioCalcolo);
+        
 		if (!isRequestParameterNullObj("fromLista")) {
-			setRequestAttribute("fromLista", "S");
+            setRequestAttribute("fromLista", "S");        
 		}
-
-		return PG_DETT_STORICO_CALCPENA_DL92;
-	}
-
+        
+        return PG_DETT_STORICO_CALCPENA_DL92;
+    }
 }
