@@ -293,7 +293,8 @@ public class LoadTrasferisciFCService {
 			throws LoadException {
 
 		// Caricamento del provvedimento esecutivo in base alla tipologia di ufficio
-		if ("301".equals(utente.getCodiceTipoUfficio()) || "302".equals(utente.getCodiceTipoUfficio())) {
+		if ("301".equals(utente.getCodiceTipoUfficio()) || "302".equals(utente.getCodiceTipoUfficio())
+				|| "303".equals(utente.getCodiceTipoUfficio())) {
 			loadDatiProvvedimentoPM(foglioComplementareList, df, isForCumulo, isAvvenutaEsecuzionePena);
 		} else {
 			throw new LoadException(

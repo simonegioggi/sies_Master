@@ -76,7 +76,7 @@
 
 	<!-- MEV 16: recupero dati utente dato il suo ID -->
 	<select id="getUtenteByID" parameterType="String" resultType="it.mig.sies.model.Utente">
-		SELECT DISTINCT DECODE(UFF.COD_TIPO_UFFICIO, 'PM', '301', 'PGCAP', '302') codiceTipoUfficio,
+		SELECT DISTINCT DECODE(UFF.COD_TIPO_UFFICIO, 'PM', '301', 'PGCAP', '302', 'PMM', '303') codiceTipoUfficio,
 		                C.CO_CODCENTR sedeUfficio,
 		                C1.CO_CODCENTR sedeDistretto,
 		                'SIEP' codiceSistema,
