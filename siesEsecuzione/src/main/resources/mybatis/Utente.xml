@@ -75,8 +75,9 @@
     </select>
 
 	<!-- MEV 16: recupero dati utente dato il suo ID -->
+	<!-- 202611 [SG]: aggiungere nella riga 80 per TFC MINORI: , 'PMM', '303' -->
 	<select id="getUtenteByID" parameterType="String" resultType="it.mig.sies.model.Utente">
-		SELECT DISTINCT DECODE(UFF.COD_TIPO_UFFICIO, 'PM', '301', 'PGCAP', '302', 'PMM', '303') codiceTipoUfficio,
+		SELECT DISTINCT DECODE(UFF.COD_TIPO_UFFICIO, 'PM', '301', 'PGCAP', '302') codiceTipoUfficio,
 		                C.CO_CODCENTR sedeUfficio,
 		                C1.CO_CODCENTR sedeDistretto,
 		                'SIEP' codiceSistema,

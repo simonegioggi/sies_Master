@@ -163,7 +163,8 @@ public class ResultTrasferisciFCService {
 		// In base alla tipologia di ufficio vieni richiamata una query di aggiornamento
 		if ("301".equals(requestData.getUtente().getUfficio().getCodiceTipo())
 				|| "302".equals(requestData.getUtente().getUfficio().getCodiceTipo())
-				|| "303".equals(requestData.getUtente().getUfficio().getCodiceTipo())) {
+				// 202611 [SG]: decomentare per TFC MINORI
+				/*|| "303".equals(requestData.getUtente().getUfficio().getCodiceTipo())*/) {
 			// controllo preventivo se trattasi di misura cautelare o meno
 			if (!"MISURECAUTE1".equals(requestData.getFoglioComplementare().getDatiPubblicoMinistero().getCodiceUnivocoProvvedimento()))
 				dao.deleteLogicaPM(responseData.getChiaviProvvedimentoEsecutivo());
@@ -195,7 +196,8 @@ public class ResultTrasferisciFCService {
 		// vengono richiamate due differenti query di aggiornamento
 		if ("301".equals(requestData.getUtente().getUfficio().getCodiceTipo())
 				|| "302".equals(requestData.getUtente().getUfficio().getCodiceTipo())
-				|| "303".equals(requestData.getUtente().getUfficio().getCodiceTipo())) {
+				// 202611 [SG]: decomentare per TFC MINORI
+				/*|| "303".equals(requestData.getUtente().getUfficio().getCodiceTipo())*/) {
 			// controllo preventivo se trattasi di misura cautelare o meno
 			if (!"MISURECAUTE1".equals(requestData.getFoglioComplementare().getDatiPubblicoMinistero().getCodiceUnivocoProvvedimento()))
 				dao.updatePM(responseData.getChiaviProvvedimentoEsecutivo());

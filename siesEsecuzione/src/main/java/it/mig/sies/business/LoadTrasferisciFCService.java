@@ -294,7 +294,8 @@ public class LoadTrasferisciFCService {
 
 		// Caricamento del provvedimento esecutivo in base alla tipologia di ufficio
 		if ("301".equals(utente.getCodiceTipoUfficio()) || "302".equals(utente.getCodiceTipoUfficio())
-				|| "303".equals(utente.getCodiceTipoUfficio())) {
+				// 202611 [SG]: decomentare per TFC MINORI
+				/*|| "303".equals(utente.getCodiceTipoUfficio())*/) {
 			loadDatiProvvedimentoPM(foglioComplementareList, df, isForCumulo, isAvvenutaEsecuzionePena);
 		} else {
 			throw new LoadException(
