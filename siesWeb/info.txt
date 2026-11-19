@@ -14,3 +14,5 @@ Obiettivi:
 	a valle della dismissione del sistema IGI nel SIC.
 
 In data 15/07/2026 eseguito merge col branch release_12.10.1.0
+
+In data 19/11/2026 eseguito merge col branch release_12.10.2.0
