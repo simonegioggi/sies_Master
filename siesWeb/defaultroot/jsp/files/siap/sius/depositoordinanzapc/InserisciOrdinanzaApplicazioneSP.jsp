@@ -139,7 +139,7 @@
     <tr>
       <td class="LBG"><a href="Javascript:window.print();"><img align="middle" src="<%=IWebConstants.IMAGES_DIR%>quickprint24.gif" alt="Stampa questa videata" border=0></a></td>
       <td class=LBG><font class="label">Funzione : </font> <%-- 20261130-MEV_2026-105_SG: U147 e U125 condividono lo stesso tipo ordinanza, intestazione distinta per contenuto --%>
-      <font class="campo"><%= "U147".equals(request.getParameter(ICostantiFascicoloSius.CAMPO_COD_CONTENUTO)) ? "Ordinanza Applicazione Detenzione Domiciliare ex art. 94 ter DPR 309/90" : "Emissione Ordinanza Applicazione Pene Sostitutive" %></font>&nbsp;
+      <font class="campo"><%= "U147".equals(request.getParameter(ICostantiFascicoloSius.CAMPO_COD_CONTENUTO)) ? "Emissione Ordinanza Applicazione Detenzione Domiciliare ex Art. 94 quater c. 3 DPR 309/90" : "Emissione Ordinanza Applicazione Pene Sostitutive" %></font>&nbsp;
       </td>
     </tr>
     <tr>
