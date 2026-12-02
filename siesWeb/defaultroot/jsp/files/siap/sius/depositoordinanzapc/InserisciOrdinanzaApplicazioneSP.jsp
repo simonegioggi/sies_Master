@@ -113,6 +113,10 @@
     function ControlloDurataSS()
     { 
       var ritorno = true;
+
+      // 20261202-MEV_2026-105_SG: per U147 il campo durata non e' presente
+      if (document.InserisciOrdinanzaApplicazioneSS.<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_ANNI_DETENZIONE_DOM %> == null)
+        return true;
  
       var anni = document.InserisciOrdinanzaApplicazioneSS.<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_ANNI_DETENZIONE_DOM %>.value;
       var mesi = document.InserisciOrdinanzaApplicazioneSS.<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_MESI_DETENZIONE_DOM %>.value;
@@ -197,6 +201,8 @@
 
   <% 
   String Anni = "", Mesi = "", Giorni = "", FlagReadOnly = "";
+  // 20261202-MEV_2026-105_SG: U147 (detenzione domiciliare): la pena e' quella di sentenza, l'UDS determina solo le modalita' di esecuzione
+  boolean nascondiDurata = "U147".equals(request.getParameter(ICostantiFascicoloSius.CAMPO_COD_CONTENUTO));
    
   if (   sanzione_residua != null 
       && (   (sanzione_residua.getNumAnni() != null) 
@@ -224,6 +230,7 @@
   } 
   %>
 
+  <% if (!nascondiDurata) { %>
     <tr>
       <td class="l">Durata Pena Sostitutiva da espiare: </td>      
       <td class="L">
@@ -232,6 +239,7 @@
        Giorni&nbsp;<input value="<%=Giorni%>" title="Giorni" type="text" size="4" maxlength="4" name="<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_GIORNI_DETENZIONE_DOM %>"  <%=FlagReadOnly%> >
       </td>
     </tr>
+  <% } %>
  
     <tr> <td>&nbsp;</td> </tr>
     <tr>
@@ -254,9 +262,11 @@
   </form>
   <script language="JavaScript" type="text/javascript">
     var frmvalidator = new Validator("InserisciOrdinanzaApplicazioneSS");
+    <% if (!nascondiDurata) { %>
     frmvalidator.addValidation("<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_ANNI_DETENZIONE_DOM%>","numeric");
     frmvalidator.addValidation("<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_MESI_DETENZIONE_DOM%>","numeric");
     frmvalidator.addValidation("<%= ICostantiDepositoOrdinanzaPc.CAMPO_NUM_GIORNI_DETENZIONE_DOM%>","numeric");
+    <% } %>
     
     frmvalidator.setAddnlValidationFunction("Verify");
   </script>
