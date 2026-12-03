@@ -63,8 +63,8 @@
 		                SENT.ANNO_REGE_PM ANNOSENTENZA,
 		                FASC.CHIAVE_ANNO ANNOSIEP,
 		                FASC.CHIAVE_PROGR NUMEROSIEP,
-		                /*DO.ANNO_S3 ANNOORDINANZA,
-		                DO.NUM_S3 NUMEROORDINANZA,*/
+<!-- 		                DO.ANNO_S3 ANNOORDINANZA, -->
+<!-- 		                DO.NUM_S3 NUMEROORDINANZA, -->
 		                DECODE(SENT.COD_SEDE_NOTIZIA_REATO,
 		                       '-',
 		                       NULL,
@@ -81,8 +81,8 @@
 		       COMUNE          DESCR_COM_UFF,
 		       CODICI_SIES_NSC AUT,
 		       CODICI_SIES_NSC COD_COMUNE,
-		       EVENTO          E /*,
-		       DEPOSITO_ORDINANZA_PC DO*/
+		       EVENTO          E
+<!-- 		   DEPOSITO_ORDINANZA_PC DO -->
 		 WHERE FASC.SOG_ID_SOGGETTO = SOGG.ID_SOGGETTO
 		   AND FASC.SEN_ID_SENTENZA = SENT.ID_SENTENZA
 		   AND FASC.FLAG_VALIDATO = 'S'
@@ -99,13 +99,29 @@
 		                            'PM',
 		                            SENT.COD_TIPO_AUTORITA_EMITTENTE)
 		   AND AUT.CO_VAL2 = '-'
-		   AND AUT.CO_VAL1 =
-		       NVL(DECODE(FASC.FLAG_CUMULANTE, 'S', '-', SENT.COD_TIPO_RITO), '-')
+<!-- 		   AND AUT.CO_VAL1 = -->
+<!-- 		       NVL(DECODE(FASC.FLAG_CUMULANTE, 'S', '-', SENT.COD_TIPO_RITO), '-') -->
+<!-- 20261202 [SG]: modificata la and condition per le sentenze con COD_TIPO_AUTORITA_EMITTENTE = 'CAP' e COD_TIPO_RITO = 'M' cioè con altri gradi di giudizio -->
+		   AND AUT.CO_VAL1 = NVL(DECODE(FASC.FLAG_CUMULANTE,
+		                                'S',
+		                                '-',
+		                                CASE
+		                                  WHEN EXISTS (SELECT 1
+		                                          FROM CODICI_SIES_NSC X
+		                                         WHERE X.CO_DOMAIN = 'TIPO_UFFICIO_EMITTENTE'
+		                                           AND X.CO_SIES = SENT.COD_TIPO_AUTORITA_EMITTENTE
+		                                           AND X.CO_VAL2 = '-'
+		                                           AND X.CO_VAL1 = SENT.COD_TIPO_RITO) THEN
+		                                   SENT.COD_TIPO_RITO
+		                                  ELSE
+		                                   '-'
+		                                END),
+		                         '-')
 		   AND COD_COMUNE.CO_DOMAIN = 'COMUNE'
 		   AND COD_COMUNE.CO_SIES = SENT.COD_LUOGO_EMITTENTE
 		   AND FASC.ID_FASCICOLO_SIEP = E.FAS_SIE_ID_FASCICOLO_SIEP
 		   AND E.ID_EVENTO = #{idEvento}
-		/*AND DO.ID_EVENTO_GENERATO = E.ID_EVENTO*/
+<!-- 	   AND DO.ID_EVENTO_GENERATO = E.ID_EVENTO -->
     </select>
 
 </mapper>
