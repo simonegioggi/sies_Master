@@ -144,7 +144,7 @@
         <td class=C><%=StringUtils.toStringJSP(lSog.getNome())%>&nbsp;</td>
         <td class=C><%=StringUtils.toStringJSP(lSog.getDescrComuneNascita())%>&nbsp;</td>
         <td class=C><%=StringUtils.toStringJSP(DateUtils.getDateToString(lSog.getDataNascita(), "dd/MM/yyyy"))%>&nbsp;</td>
-        <td class=C><%=StringUtils.toStringJSP(lEve.getDescrProvvedimento())%> <%=StringUtils.toStringJSP(lEve.getDescrMotivo())%>&nbsp;</td>
+        <td class=C><%=StringUtils.toStringJSP(lEve.getDescrProvvedimento())%>&nbsp;<%=StringUtils.toStringJSP(lEve.getDescrMotivo())%>&nbsp;</td>
         <td class=C><%=StringUtils.toStringJSP(DateUtils.getDateToString(lEve.getDataEmissione(), "dd/MM/yyyy"))%>&nbsp;</td>
         <td class=C><%=lSca.getStatoProcedimento() != null ? StringUtils.toStringJSP(lSca.getStatoProcedimento().getDescrStatoProcedimento()) : ""%>&nbsp;</td>
         <td class=C>
