@@ -99,6 +99,22 @@
     <form method="POST" action="<%=IWebConstants.PG_MAIN%>" name="fd">
       <input type="HIDDEN" name="<%=IWebConstants.ACTION_FIELD%>" value="">
       <input type="HIDDEN" name="<%=ICostantiEvento.CAMPO_ID_EVENTO%>" value="">
+<%-- 20261209-MEV_2026-105_SG: dati per l'icona di ritorno nel dettaglio --%>
+      <input type="HIDDEN" name="Ritorno94Ter" value="S">
+      <input type="HIDDEN" name="<%=IWebConstants.NUM_PAGE%>" value="<%=request.getAttribute(IWebConstants.NUM_PAGE)%>">
+      <input type="HIDDEN" name="CountRisultati" value="<%=totale%>">
+<%
+  for (int n = 0; n < nomi.length; n++) {
+    String[] valori = request.getParameterValues(nomi[n]);
+    for (int v = 0; valori != null && v < valori.length; v++) {
+      if (valori[v] != null && valori[v].trim().length() > 0) {
+%>
+      <input type="HIDDEN" name="<%=nomi[n]%>" value="<%=StringUtils.toStringJSP(valori[v].trim())%>">
+<%
+      }
+    }
+  }
+%>
     </form>
     <table width="100%" cellpadding=2 cellspacing=2>
       <tr>

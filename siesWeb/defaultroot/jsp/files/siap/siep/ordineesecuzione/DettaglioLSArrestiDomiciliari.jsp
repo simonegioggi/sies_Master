@@ -152,6 +152,8 @@
 	}
 %>
 
+<%-- 20261209-MEV_2026-105_SG: ritorno alla ricerca provvedimenti 94 ter --%>
+   <jsp:include page="/jsp/files/siap/siep/scadenzario/IconaRitorno94Ter.jsp"/>
      </tr>    
     </table>
   <br>
