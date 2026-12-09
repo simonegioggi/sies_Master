@@ -510,12 +510,12 @@
 	%>
 	<div align=left style="visibility: hidden" id="upld">
 		<FORM name="comandi" enctype="multipart/form-data" method="post"
-			onSubmit="return controllaUpload();">
+			onSubmit="if (!controllaUpload()) return false; this.elements['btnConferma94Ter'].disabled = true; return true;">
 			<table>
 				<jsp:include page="<%=ISIAPCostantiWeb.CAMPI_VALIDA_UPLOAD%>" />
 				<tr>
 					<td class="L"><input class="bottone" type="submit"
-						value="Conferma"> <input type="HIDDEN" name="fc"
+						name="btnConferma94Ter" value="Conferma"> <input type="HIDDEN" name="fc"
 						value="<%=fogliocomplementare%>"> <input type="HIDDEN"
 						name="autorita"
 						value="<%=lPrimaAutoritaEsterna.getCodTipoAutorita()%>"> <input
