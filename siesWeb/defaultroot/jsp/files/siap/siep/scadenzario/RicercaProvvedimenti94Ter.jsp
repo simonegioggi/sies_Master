@@ -38,7 +38,7 @@
         <td class="LBG"><a href="Javascript:window.print();"><img align="middle" src="<%=IWebConstants.IMAGES_DIR%>quickprint24.gif" alt="Stampa questa videata" border=0></a></td>
         <td class="LBG"><font class="label">Funzione :</font>&nbsp;<font class="campo">RICERCA PROCEDIMENTI CON PROVVEDIMENTI EX ART. 94 TER DPR 309/90</font></td>
         <td class="LBG"><a href="javascript:document.fx.submit();" title="Estrai in formato xls"><img align="middle" src="<%=IWebConstants.IMAGES_DIR%>printexcel.gif" alt="Estrai in formato xls" border="0"></a></td>
-        <td class="LBG"><a href="javascript:history.go(-<%=request.getAttribute(IWebConstants.NUM_PAGE)%>);"><img align="middle" src="<%=IWebConstants.IMAGES_DIR%>arrowleft24.gif" alt="ritorna su" width="24" height="24" border="0"></a></td>
+        <td class="LBG"><%-- 20261209-MEV_2026-105_SG: torna alla form di ricerca senza history (il numero di pagine nella history cambia dopo il dettaglio) --%><a href="<%=IWebConstants.PG_MAIN%>?<%=IWebConstants.ACTION_FIELD%>=siap.siep.scadenzario.action.ActLoadRicercaProvvedimenti94Ter"><img align="middle" src="<%=IWebConstants.IMAGES_DIR%>arrowleft24.gif" alt="ritorna su" width="24" height="24" border="0"></a></td>
       </tr>
     </table>
     <br>
