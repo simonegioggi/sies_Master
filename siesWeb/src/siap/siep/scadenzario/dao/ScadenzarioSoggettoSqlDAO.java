@@ -1241,6 +1241,25 @@ public class ScadenzarioSoggettoSqlDAO extends SqlDAO {
 			lCondizioni += "          AND FAS.CHIAVE_PROGR <= " + aModel.getChiaveProgrFinale() + "))";
 		}
 
+		// ============================================================
+		//  2026.12 - Si escludo i fascicoli archiviati e per i quali
+		//  è presente una trasmissione atti all'UDS validata
+		// ============================================================
+		// Il fascicolo non deve essere archiviato
+		lCondizioni += " AND FAS.COD_STATO_FASCICOLO <> '01' ";
+		// Non deve essere presente una "Trasmissione  Atti all'UDS per la conversione pena pecuniaria"
+		lCondizioni += " AND NOT EXISTS ( ";
+		lCondizioni += "    SELECT 1 ";
+		lCondizioni += "      FROM EVENTO eve ";
+		lCondizioni += "     WHERE eve.FAS_SIE_ID_FASCICOLO_SIEP = FAS.ID_FASCICOLO_SIEP  ";
+		lCondizioni += "       AND EVE.COD_TIPO_EVENTO = '02' ";
+		lCondizioni += "       AND EVE.COD_TIPO_PROVVEDIMENTO = '31' ";
+		lCondizioni += "       AND EVE.COD_MOTIVO = '1310' ";
+		lCondizioni += "       AND EVE.FLAG_DOCUMENTO_REGISTRATO = 'S' ";
+		// Solo se l'evento e' inserito dopo lo scadenzario
+		lCondizioni += "       AND EVE.DATA_INSERIMENTO > SCA.DATA_INSERIMENTO  ";
+		lCondizioni += " ) ";		
+		
 		return lCondizioni;
 	}
 
