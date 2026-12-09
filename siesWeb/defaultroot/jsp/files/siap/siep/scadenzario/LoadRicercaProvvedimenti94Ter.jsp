@@ -82,10 +82,18 @@
       }
       return true;
     }
+    <%-- 20261209-MEV_2026-105_SG: disabilita il tasto Ricerca dopo il primo invio; riabilitato se la pagina viene ripresentata (ritorno dalla cache) --%>
+    function disabilitaRicerca() {
+      document.f.btnRicerca.disabled = true;
+      return true;
+    }
+    window.onpageshow = function() {
+      if (document.f && document.f.btnRicerca) document.f.btnRicerca.disabled = false;
+    };
     </script>
   </head>
   <BODY class="corpo">
-  <FORM method="POST" name="f" action="<%=IWebConstants.PG_MAIN%>" onSubmit="return Verify();">
+  <FORM method="POST" name="f" action="<%=IWebConstants.PG_MAIN%>" onSubmit="return Verify() && disabilitaRicerca();">
     <input type="HIDDEN" name="<%=IWebConstants.ACTION_FIELD%>" value="siap.siep.scadenzario.action.ActRicercaProvvedimenti94Ter">
     <table>
       <tr>
@@ -157,7 +165,7 @@
       </tr>
     </table>
     <br>
-    <input type="submit" class="pulsante" value="Ricerca">
+    <input type="submit" class="pulsante" name="btnRicerca" value="Ricerca">
   </FORM>
   </body>
 </html>
