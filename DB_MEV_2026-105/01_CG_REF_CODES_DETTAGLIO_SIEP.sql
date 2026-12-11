@@ -89,7 +89,7 @@ SELECT '01', '04', '0764', 'siap.siep.ordineesecuzione.action.ActDettaglioRevoca
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
 (COD_TIPO_EVENTO, COD_TIPO_PROVVEDIMENTO, COD_MOTIVO, ACTION_DETTAGLIO, NOTE, ACTION_UPLOAD)
-SELECT '01', '06', '0765', 'siap.siep.ordineesecuzione.action.ActLoadDettaglioOEAltraCausa', 'Ordini di Esecuzione/Scarcerazione -> Ordine Esecuzione --- Pos. Giu. = Detenuto Altra Causa - Arresti domiciliari ex art. 89 DPR309/90', 'siap.siep.ordineesecuzione.action.ActUploadOE' FROM DUAL
+SELECT '01', '06', '0765', 'siap.siep.ordineesecuzione.action.ActLoadDettaglioOEAltraCausa', 'Ordini di Esecuzione/Scarcerazione -> Ordine Esecuzione --- Pos. Giu. = Detenuto Altra Causa - Arresti domiciliari ex art. 94 DPR309/90', 'siap.siep.ordineesecuzione.action.ActUploadOE' FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM DETTAGLIO_PROVVEDIMENTO WHERE COD_TIPO_EVENTO = '01' AND COD_TIPO_PROVVEDIMENTO = '06' AND COD_MOTIVO = '0765');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
