@@ -59,7 +59,7 @@ SELECT 'MOTIVO_PROVVEDIMENTO', '0766', 'OE-QC-AD', 'Ordine di esecuzione per la 
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0763', NULL, 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0763', NULL, 'Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0763');
 
 INSERT INTO CG_REF_CODES
@@ -74,7 +74,7 @@ SELECT 'MOTIVO_PROVVEDIMENTO', '0765', 'OE-DET-AC-CC-94T', 'Detenuto per altra c
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0767', NULL, 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0767', NULL, 'Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0767');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
