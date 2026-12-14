@@ -4,7 +4,7 @@
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'POSIZIONE_GIURIDICA', '56', NULL, NULL, 'Libero ex art. 94 ter DPR 309/90', NULL, NULL, 'CUMULO_LIBERO', 'L' FROM DUAL
+SELECT 'POSIZIONE_GIURIDICA', '56', NULL, 'PRIMA', 'Libero ex art. 94 Ter DPR 309/90', NULL, NULL, 'CUMULO_LIBERO', 'L' FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'POSIZIONE_GIURIDICA' AND RV_LOW_VALUE = '56');
 
 INSERT INTO CG_REF_CODES
@@ -24,12 +24,12 @@ SELECT 'POSIZIONE_GIURIDICA', '59', NULL, NULL, 'Arresti Domiciliare ex art 94 T
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0760', 'LS-LIB94', NULL, 'con contestuale Sospensione - Libero ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0760', 'LS-LIB94', NULL, 'con contestuale Sospensione - Libero ex art. 94 ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0760');
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0761', 'OE-S-AC-ADDPR94', 'Ordine Esecuzione con Sospensione - Altra causa - Arresti domiciliari ex art. 94 Ter DPR309/90', 'con contestuale Sospensione - C.C.  Altra causa - Arresti domiciliari ex art. 94 ter DPR309/90', 'LS-DAC', NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0761', 'OE-S-AC-ADDPR94', 'Ordine Esecuzione con Sospensione - Altra causa - Arresti domiciliari ex art. 94 TerDPR309/90', 'con contestuale Sospensione - C.C.  Altra causa - Arresti domiciliari ex art. 94 ter DPR309/90', 'LS-DAC', NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0761');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
@@ -54,12 +54,12 @@ SELECT '01', '06', '0762', 'siap.siep.ordineesecuzione.action.ActDettaglioLSArre
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0766', 'OE-QC-AD', 'Ordine di esecuzione per la carcerazione  con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Ordine di esecuzione per la carcerazione  con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter  DPR309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0766', 'OE-QC-AD', 'Ordine di esecuzione per la carcerazione  con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'per la carcerazione  con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter  DPR309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0766');
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0763', NULL, 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0763', NULL, 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0763');
 
 INSERT INTO CG_REF_CODES
@@ -69,12 +69,12 @@ SELECT 'MOTIVO_PROVVEDIMENTO', '0764', 'RS-LIB', NULL, 'di revoca di Decreto di 
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0765', 'OE-DET-AC-CC-94T', 'Detenuto per altra causa - Custodia cautelare - Arresti domiciliari ex art. 94 ter DPR309/90', 'Ordine di esecuzione - Detenuto per altra causa Arresti Domiciliari ex art 94 ter dpr 309/90', 'LEGA-VVR', NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0765', 'OE-DET-AC-CC-94T', 'Detenuto per altra causa - Custodia cautelare - Arresti domiciliari ex art. 94 DPR309/90', 'Ordine di esecuzione - Detenuto per altra causa Arresti Domiciliari ex art 94 ter dpr 309/90', 'LEGA-VVR', NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0765');
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0767', NULL, 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 ter DPR 309/90', 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0767', NULL, 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'Revoca  Decreto di Sospensione art. 656 co. 8 c.p.p. - Arresti domiciliari ex art. 94 Ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0767');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
@@ -84,7 +84,7 @@ SELECT '01', '04', '0763', 'siap.siep.ordineesecuzione.action.ActDettaglioRevoca
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
 (COD_TIPO_EVENTO, COD_TIPO_PROVVEDIMENTO, COD_MOTIVO, ACTION_DETTAGLIO, NOTE, ACTION_UPLOAD)
-SELECT '01', '04', '0764', 'siap.siep.ordineesecuzione.action.ActDettaglioRevocaLSAltrePosizioni', 'Ordini di Esecuzione/Scarcerazione   Sospensione Esecuzione ex art. 656 c.p.p.   Revoca Sospensione Esecuzione ex art. 656 c.p.p. Libero ex art. 94 DPR 309/90', 'siap.siep.ordineesecuzione.action.ActUploadRS' FROM DUAL
+SELECT '01', '04', '0764', 'siap.siep.ordineesecuzione.action.ActDettaglioRevocaLSAltrePosizioni', 'Ordini di Esecuzione/Scarcerazione ' || UNISTR('\00BB') || ' Sospensione Esecuzione ex art. 656 c.p.p. ' || UNISTR('\00BB') || ' Revoca Sospensione Esecuzione ex art. 656 c.p.p. Libero ex art. 94 DPR 309/90', 'siap.siep.ordineesecuzione.action.ActUploadRS' FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM DETTAGLIO_PROVVEDIMENTO WHERE COD_TIPO_EVENTO = '01' AND COD_TIPO_PROVVEDIMENTO = '04' AND COD_MOTIVO = '0764');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
