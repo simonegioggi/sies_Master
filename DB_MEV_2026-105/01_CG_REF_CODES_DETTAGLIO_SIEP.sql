@@ -79,7 +79,7 @@ SELECT 'MOTIVO_PROVVEDIMENTO', '0767', NULL, 'Revoca Decreto di Sospensione art.
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
 (COD_TIPO_EVENTO, COD_TIPO_PROVVEDIMENTO, COD_MOTIVO, ACTION_DETTAGLIO, NOTE, ACTION_UPLOAD)
-SELECT '01', '04', '0763', 'siap.siep.ordineesecuzione.action.ActDettaglioRevocaLSAltrePosizioni', 'Ordini di Esecuzione/Scarcerazione ' || UNISTR('\00BB') || ' Sospensione Esecuzione ex art. 656 c.p.p. ' || UNISTR('\00BB') || ' Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 DPR 309/90 ', 'siap.siep.ordineesecuzione.action.ActUploadRS' FROM DUAL
+SELECT '01', '04', '0763', 'siap.siep.ordineesecuzione.action.ActDettaglioRevocaLSAltrePosizioni', 'Ordini di Esecuzione/Scarcerazione ' || UNISTR('\00BB') || ' Sospensione Esecuzione ex art. 656 c.p.p. ' || UNISTR('\00BB') || ' Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Custodia cautelare - Altra Causa - Arresti domiciliari ex art. 94 DPR 309/90', 'siap.siep.ordineesecuzione.action.ActUploadRS' FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM DETTAGLIO_PROVVEDIMENTO WHERE COD_TIPO_EVENTO = '01' AND COD_TIPO_PROVVEDIMENTO = '04' AND COD_MOTIVO = '0763');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
@@ -99,7 +99,7 @@ SELECT '01', '06', '0766', 'siap.siep.ordineesecuzione.action.ActLoadDettaglioOE
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
 (COD_TIPO_EVENTO, COD_TIPO_PROVVEDIMENTO, COD_MOTIVO, ACTION_DETTAGLIO, NOTE, ACTION_UPLOAD)
-SELECT '01', '04', '0767', 'siap.siep.ordineesecuzione.action.ActDettaglioRevocaLSAltrePosizioni', 'Ordini di Esecuzione/Scarcerazione ' || UNISTR('\00BB') || ' Sospensione Esecuzione ex art. 656 c.p.p. ' || UNISTR('\00BB') || ' Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Arresti domiciliari ex art. 94 DPR 309/90 ', 'siap.siep.ordineesecuzione.action.ActUploadRS' FROM DUAL
+SELECT '01', '04', '0767', 'siap.siep.ordineesecuzione.action.ActDettaglioRevocaLSAltrePosizioni', 'Ordini di Esecuzione/Scarcerazione ' || UNISTR('\00BB') || ' Sospensione Esecuzione ex art. 656 c.p.p. ' || UNISTR('\00BB') || ' Revoca Decreto di Sospensione art. 656 co. 8 c.p.p. - Arresti domiciliari ex art. 94 DPR 309/90', 'siap.siep.ordineesecuzione.action.ActUploadRS' FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM DETTAGLIO_PROVVEDIMENTO WHERE COD_TIPO_EVENTO = '01' AND COD_TIPO_PROVVEDIMENTO = '04' AND COD_MOTIVO = '0767');
 
 INSERT INTO CG_REF_CODES
