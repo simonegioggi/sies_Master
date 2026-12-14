@@ -29,7 +29,7 @@ SELECT 'MOTIVO_PROVVEDIMENTO', '0760', 'LS-LIB94', NULL, 'con contestuale Sospen
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0761', 'OE-S-AC-ADDPR94', 'Ordine Esecuzione con Sospensione - Altra causa - Arresti domiciliari ex art. 94 TerDPR309/90', 'con contestuale Sospensione - C.C.  Altra causa - Arresti domiciliari ex art. 94 ter DPR309/90', 'LS-DAC', NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0761', 'OE-S-AC-ADDPR94', 'Ordine Esecuzione con Sospensione - Altra causa - Arresti domiciliari ex art. 94 ter DPR 309/90', 'con contestuale Sospensione - C.C. Altra causa - Arresti domiciliari ex art. 94 ter DPR 309/90', 'LS-DAC', NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0761');
 
 INSERT INTO DETTAGLIO_PROVVEDIMENTO
@@ -54,7 +54,7 @@ SELECT '01', '06', '0762', 'siap.siep.ordineesecuzione.action.ActDettaglioLSArre
 
 INSERT INTO CG_REF_CODES
 (RV_DOMAIN, RV_LOW_VALUE, RV_HIGH_VALUE, RV_ABBREVIATION, RV_MEANING, RV_ALT2_VALUE, RV_ALT3_VALUE, RV_ALT4_VALUE, RV_ALT5_VALUE)
-SELECT 'MOTIVO_PROVVEDIMENTO', '0766', 'OE-QC-AD', 'Ordine di esecuzione per la carcerazione  con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'per la carcerazione  con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter  DPR309/90', NULL, NULL, NULL, NULL FROM DUAL
+SELECT 'MOTIVO_PROVVEDIMENTO', '0766', 'OE-QC-AD', 'Ordine di esecuzione per la carcerazione con traduzione - Questa causa - Arresti domiciliari ex art. 94 Ter DPR 309/90', 'per la carcerazione con traduzione - Questa causa - Arresti domiciliari ex art. 94 ter DPR 309/90', NULL, NULL, NULL, NULL FROM DUAL
  WHERE NOT EXISTS (SELECT 1 FROM CG_REF_CODES WHERE RV_DOMAIN = 'MOTIVO_PROVVEDIMENTO' AND RV_LOW_VALUE = '0766');
 
 INSERT INTO CG_REF_CODES
