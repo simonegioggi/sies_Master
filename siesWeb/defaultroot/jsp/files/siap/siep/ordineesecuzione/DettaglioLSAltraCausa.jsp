@@ -80,6 +80,8 @@
      <jsp:param name="ActionLink" value="<%=  "/jsp/Main.jsp?Action=siap.siep.ordineesecuzione.action.ActStampaLSAltraCausaIstanza&fc="+fogliocomplementare+"&IdEvento="+lEve.getEvento().getIdEvento()%>"/>
    </jsp:include>
  <%}%>
+<%-- 20261209-MEV_2026-105_SG: ritorno alla ricerca provvedimenti 94 ter --%>
+   <jsp:include page="/jsp/files/siap/siep/scadenzario/IconaRitorno94Ter.jsp"/>
       </tr>
     </table>
   <br>
