@@ -4718,42 +4718,46 @@ public class CalcoloPenaController extends SiapController implements ICalcoloPen
 		CalendarModel lMCTot = new CalendarModel();
 		CalendarUtil lCalCon = new CalendarUtil();
 
-		MisuraCautelareModel lMisCau = new MisuraCautelareModel();
-
-		lMisCau.setFasSieIdFascicoloSiep(lFascID);
-		lMisCau.setFlagComputabile("S");
-		lMisCau.setCodTipoMisura("CM"); // Custodia Cautelare in Regime di Arresti Domiciliari ex art 89 dpr
-										// 309/90
-
 		try {
 			lConn = getDBConnection();
-			lMCDao = new MisuraCautelareSqlDAO(lConn);
-			lMCDao.ricercaMisuraCautelare(lMisCau);
-			lMCDao.start();
+			// CM = AD ex art 89 dpr 309/90; CP = AD ex art 94 ter dpr 309/90 (MEV_2026-105)
+			String[] lTipiMisura = { "CM", "CP" };
+			for (int t = 0; t < lTipiMisura.length; t++) {
+				MisuraCautelareModel lMisCau = new MisuraCautelareModel();
+				lMisCau.setFasSieIdFascicoloSiep(lFascID);
+				lMisCau.setFlagComputabile("S");
+				lMisCau.setCodTipoMisura(lTipiMisura[t]);
 
-			while (lMCDao.next()) {
-				lMisCau = (MisuraCautelareModel) lMCDao.getModel();
+				lMCDao = new MisuraCautelareSqlDAO(lConn);
+				lMCDao.ricercaMisuraCautelare(lMisCau);
+				lMCDao.start();
 
-				if (lMisCau.getDataInizio() != null && lMisCau.getDataFine() != null) {
-					lCalMod.setDataInizio(lMisCau.getDataInizio());
-					lCalMod.setDataFine(lMisCau.getDataFine());
+				while (lMCDao.next()) {
+					lMisCau = (MisuraCautelareModel) lMCDao.getModel();
 
-					lCalMod = lCalCon.CalcolaNumGiorniMesiAnni(lCalMod);
+					if (lMisCau.getDataInizio() != null && lMisCau.getDataFine() != null) {
+						lCalMod.setDataInizio(lMisCau.getDataInizio());
+						lCalMod.setDataFine(lMisCau.getDataFine());
 
-					lMCTot = lCalCon.sommaGiorni(lMCTot, lCalMod);
+						lCalMod = lCalCon.CalcolaNumGiorniMesiAnni(lCalMod);
+
+						lMCTot = lCalCon.sommaGiorni(lMCTot, lCalMod);
+					}
+
+					if (lMisCau.getDataInizio() == null && lMisCau.getDataFine() == null) {
+						lCalMod.setNumAnni(lMisCau.getNumAnni());
+						lCalMod.setNumMesi(lMisCau.getNumMesi());
+						lCalMod.setNumGiorni(lMisCau.getNumGiorni());
+
+						lMCTot = lCalCon.sommaGiorni(lMCTot, lCalMod);
+					}
 				}
-
-				if (lMisCau.getDataInizio() == null && lMisCau.getDataFine() == null) {
-					lCalMod.setNumAnni(lMisCau.getNumAnni());
-					lCalMod.setNumMesi(lMisCau.getNumMesi());
-					lCalMod.setNumGiorni(lMisCau.getNumGiorni());
-
-					lMCTot = lCalCon.sommaGiorni(lMCTot, lCalMod);
-				}
+				lMCDao.stop();
+				cleanup(lMCDao);
+				lMCDao = null;
 			}
 
 			lMCTot = lCalCon.ricalcolaGAM(lMCTot);
-			lMCDao.stop();
 
 			return lMCTot;
 		} catch (DAOException daoEx) {

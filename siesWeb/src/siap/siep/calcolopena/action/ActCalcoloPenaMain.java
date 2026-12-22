@@ -401,7 +401,7 @@ public class ActCalcoloPenaMain extends ActionSiap implements ICostantiAnnotazio
 								|| misMod.getCodTipoMisura().equals("CD")
 								|| misMod.getCodTipoMisura().equals("CE")
 								|| misMod.getCodTipoMisura().equals("CL") || misMod.getCodTipoMisura()
-								.equals("CM"))) {
+								.equals("CM") || misMod.getCodTipoMisura().equals("CP"))) {
 					// nulla
 				} else {
 					// scarto il record
