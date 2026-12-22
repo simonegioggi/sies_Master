@@ -842,7 +842,7 @@ public class CalcoloPenaModel extends GenericModel {
 			MisuraCautelareModel lMisCautMod = (MisuraCautelareModel) mMisureCautelariInSentenza.elementAt(i);
 
 			// CM = Custodia Cautelare in Regime di Arresti Domiciliari ex art 89 dpr 309/90
-			if (lMisCautMod.getCodTipoMisura().equals("CM")) {
+			if (lMisCautMod.getCodTipoMisura().equals("CM") || lMisCautMod.getCodTipoMisura().equals("CP")) {
 				CalendarModel lCalMod = new CalendarModel();
 
 				lCalMod.setNumAnni(lMisCautMod.getNumAnni());
