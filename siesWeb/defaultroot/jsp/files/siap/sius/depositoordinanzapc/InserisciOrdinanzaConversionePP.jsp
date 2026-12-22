@@ -94,7 +94,7 @@ if ("U142".equals(contenuto) || "U143".equals(contenuto) || "U145".equals(conten
 			var intero = document.InserisciOrdinanzaConversionePP.<%=ICostantiRateizzazionePP.CAMPO_VALORE_IMPORTO_I%>.value;
 			var decimale = document.InserisciOrdinanzaConversionePP.<%=ICostantiRateizzazionePP.CAMPO_VALORE_IMPORTO_D%>.value;
 			var importoRat = intero + "." + decimale;
-			if (parseFloat(importo) != "0.0" && importo <= importoRat) {
+			if (parseFloat(importo) != 0 && parseFloat(importo) < parseFloat(importoRat)) {
 				alert("Totale Importo Rateizzato non può essere superiore all'importo da rateizzare richiesto!");
 				document.InserisciOrdinanzaConversionePP.<%=ICostantiRateizzazionePP.CAMPO_VALORE_IMPORTO_I%>.focus();
 			    return false;
@@ -157,7 +157,7 @@ if ("U142".equals(contenuto) || "U143".equals(contenuto) || "U145".equals(conten
 			var intero = document.InserisciOrdinanzaConversionePP.<%=ICostantiDepositoOrdinanzaPc.CAMPO_INTERO_PENA_PECUNIARIA_CONVERTITA%>.value;
 			var decimale = document.InserisciOrdinanzaConversionePP.<%=ICostantiDepositoOrdinanzaPc.CAMPO_DECIMALE_PENA_PECUNIARIA_CONVERTITA%>.value;
 			var importoRat = intero + "." + decimale;
-			if (parseFloat(importo) != "0.0" && importo <= importoRat) {
+			if (parseFloat(importo) != 0 && parseFloat(importo) < parseFloat(importoRat)) {
 				alert("Totale Importo Convertito non può essere superiore all'importo da convertire richiesto!");
 				document.InserisciOrdinanzaConversionePP.<%=ICostantiDepositoOrdinanzaPc.CAMPO_INTERO_PENA_PECUNIARIA_CONVERTITA%>.focus();
 			    return false;
